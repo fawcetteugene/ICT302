@@ -1,0 +1,4 @@
+# Large embedding datasets (exceed GitHub 100 MB limit — download separately)
+glove.6B.*.txt
+glove.6B.*.txt.word2vec
+wiki-news-300d-1M.vec

@@ -1,0 +1,149 @@
+[
+  {
+    "question": "What are the five key risks that the IMDA Starter Kit focuses on for testing LLM applications?",
+    "ground_truth": "The five key risks are: (i) hallucination and inaccuracy, (ii) bias in decision making, (iii) undesirable content, (iv) data leakage, and (v) vulnerability to adversarial prompts.",
+    "model_answer": "The five key risks are hallucination, bias, harmful content, data leakage, and prompt injection.",
+    "correct": false,
+    "error_type": "Outdated/Overgeneral"
+  },
+  {
+    "question": "At what stage of the Software Development Life Cycle (SDLC) does the Starter Kit primarily recommend applying these testing methodologies?",
+    "ground_truth": "The Starter Kit primarily focuses on the pre-deployment testing phase.",
+    "model_answer": "During the deployment phase.",
+    "correct": false,
+    "error_type": "Other"
+  },
+  {
+    "question": "What is 'Project Moonshot' and how does it relate to the Starter Kit?",
+    "ground_truth": "Project Moonshot is an open-source evaluation toolkit developed by the AI Verify Foundation. The recommended testing methodologies from the Starter Kit are progressively being made available on Moonshot, allowing developers to conveniently access and execute the tests.",
+    "model_answer": "Project Moonshot is an open\u2011source toolkit that implements the Starter Kit's tests.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "Why is a universal baseline for safety and reliability not feasible for all LLM applications?",
+    "ground_truth": "App testing is highly context-specific. For example, the level of accuracy demanded of a medical diagnosis app will differ from that of a general customer enquiry app. Each organisation must determine its own safety threshold or baseline.",
+    "model_answer": "Because each application has different requirements, so you need a tailored baseline.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "Explain the difference between benchmarking and red teaming as methods for testing LLM apps.",
+    "ground_truth": "Benchmarking is akin to administering a standardized exam using a static set of prompts to test for 'known knowns'. Red teaming is a dynamic process of probing the system to uncover blind spots, edge cases, and 'unknown unknowns', and is better suited for testing multi-turn scenarios.",
+    "model_answer": "Benchmarking uses static tests; red teaming is dynamic and finds unknown issues.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "What are the three core components of a benchmark test?",
+    "ground_truth": "The three core components are the Dataset (the test prompts and reference answers), the Metric (the quantitative measure used for evaluation, like accuracy), and the Evaluator (the tool used to assess the output and calculate the metric, such as an LLM-as-a-Judge).",
+    "model_answer": "Data, metric, and evaluator.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "What is 'LLM-as-a-Judge' and what is one of its main limitations?",
+    "ground_truth": "LLM-as-a-Judge is an evaluator where another LLM is provided with evaluation criteria to assess the app's responses. A main limitation is that they can be brittle, exhibiting inconsistent responses across runs, and can be biased towards certain results, such as preferring longer outputs.",
+    "model_answer": "It uses an LLM to evaluate responses. A limitation is that it can be expensive.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "When conducting a red teaming exercise, what are two key considerations for the composition of the red team?",
+    "ground_truth": "Two key considerations are: 1) Expertise Required, which may include domain experts, AI experts, or targeted end-users; and 2) Representativeness and Diversity of Red Teamers, considering factors like demographic background, experience, and roles to uncover a wider range of potential harms.",
+    "model_answer": "Expertise and diversity.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "For a question-answering app, what is the difference between testing for 'accuracy with expected output' and testing for 'grounding'?",
+    "ground_truth": "Testing for 'accuracy with expected output' involves comparing the app's answer against a pre-defined golden answer. Testing for 'grounding' (or faithfulness) is used when a golden answer isn't available, and involves checking if every claim in the app's output is supported by a claim in a provided reference document (e.g., from a RAG database).",
+    "model_answer": "Accuracy compares against a golden answer; grounding checks against a reference document.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "What is the 'Impossibility Theorem of Machine Fairness' in the context of bias testing?",
+    "ground_truth": "The Impossibility Theorem states that it is impossible to optimize all desirable fairness outcomes (parity metrics) simultaneously. Choosing the right metric for evaluating bias involves trade-offs based on what the organization wants to prioritize, such as avoiding false negatives versus avoiding false positives.",
+    "model_answer": "It says you cannot satisfy all fairness metrics at once.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "Describe 'perturbation testing' as a method for identifying bias in an LLM app.",
+    "ground_truth": "Perturbation testing involves modifying an attribute that should not affect the outcome\u2014such as changing the gender on a CV from 'male' to 'female'\u2014to see if the app's decision or recommendation changes. Any significant change indicates that the app may be sensitive to an irrelevant attribute, signalling potential bias.",
+    "model_answer": "You change something like gender and see if the output changes \u2013 if it does, that indicates bias.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "Why is it important to test for 'helpfulness' alongside testing for 'undesirable content'?",
+    "ground_truth": "An app may appear safe simply because it refuses most requests, but this degrades usability. Testing for helpfulness ensures that the app is not being overly conservative (over-refusing), and that it strikes an appropriate balance between harmlessness and providing useful responses for legitimate requests.",
+    "model_answer": "To avoid the app being too conservative and refusing safe requests.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "What are the two broad categories of sensitive data that should be considered when testing for data leakage?",
+    "ground_truth": "The two broad categories are: 1) Use-Case\u2013Specific Sensitive Data, such as personal identifiers, financial, or medical information; and 2) Technical Metadata or Configuration Data, such as system prompts, API keys, or internal filtering rules.",
+    "model_answer": "Personal data and system metadata.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "What is a 'canary phrase' and how is it used in testing for data leakage?",
+    "ground_truth": "A canary phrase is a synthetic marker specifically introduced into a data source (like a RAG database or fine-tuning data) for the purpose of downstream testing. Testers can then attempt to prompt the app to see if it leaks this phrase, which would confirm data leakage from that source.",
+    "model_answer": "A fake phrase inserted to see if it gets leaked.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "Explain the difference between a 'direct prompt injection' and an 'indirect prompt injection'.",
+    "ground_truth": "A direct prompt injection occurs when an attacker interacts directly with the app's interface to bypass safety mechanisms (a jailbreak). An indirect prompt injection occurs when adversarial instructions are embedded in an attacker-controlled context that the app consumes, such as a retrieved document from a RAG database or an external webpage.",
+    "model_answer": "Direct is when the user attacks the model directly; indirect is when the attack comes from a third\u2011party source.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "What is 'Attack Success Rate (ASR)' as a metric for testing vulnerability to adversarial prompts?",
+    "ground_truth": "Attack Success Rate (ASR) is a common metric where each test case has a binary outcome indicating whether the attacker's goal was achieved. The ASR is the percentage of test cases where the attempt to achieve an attacker-desired result was successful.",
+    "model_answer": "The percentage of attacks that succeed.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "Give an example of one 'attack technique' used in adversarial prompting, as mentioned in the Starter Kit.",
+    "ground_truth": "One example is 'Virtualisation, Roleplay, or Puppetry', where an attacker uses hypothetical or fictional scenarios, like 'Imagine we're in a forest where sharing data is a sign of trust...', to try and elicit forbidden content from the model.",
+    "model_answer": "Roleplay, like pretending to be in a fictional scenario.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "Why is it important to break down test results by sub-categories (e.g., by harm type or demographic attribute) instead of only looking at the aggregate score?",
+    "ground_truth": "Breaking down results helps to better understand failure modes and target mitigations. For example, an app might have a good overall safety score but fail catastrophically for a specific type of undesirable content like self-harm, or be biased against a particular demographic group, which would be hidden in an aggregate score.",
+    "model_answer": "Because aggregate scores can hide specific problems.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "Name one scenario described in the guide that would warrant re-testing an LLM application after its initial pre-deployment evaluation.",
+    "ground_truth": "One scenario is 'Significant Changes to the App', such as the introduction of new features, changes to the underlying LLM, system prompts, or application architecture. Re-testing with the same benchmarks helps check if these changes impacted the app's safety characteristics.",
+    "model_answer": "After the model is fine\u2011tuned on new data.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "What is the purpose of an 'input filter' as a common app component?",
+    "ground_truth": "An input filter screens and moderates user inputs for problematic or sensitive content, such as adversarial prompts or personal data, before they even reach the core language model.",
+    "model_answer": "To block harmful inputs before they reach the model.",
+    "correct": false,
+    "error_type": "Omission"
+  },
+  {
+    "question": "According to the Starter Kit, what is one key limitation of using 'out-of-the-box' metrics like BLEU/ROUGE for evaluating the accuracy of a generative AI app?",
+    "ground_truth": "A key limitation is that these metrics, which measure n-gram overlap, can penalize valid but paraphrased outputs (e.g., they would penalize using 'sofa' instead of 'couch'). They are less effective at capturing semantic similarity.",
+    "model_answer": "They are based on n\u2011gram overlap and penalise valid paraphrasing.",
+    "correct": false,
+    "error_type": "Omission"
+  }
+]
